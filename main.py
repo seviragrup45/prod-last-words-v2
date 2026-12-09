@@ -29,9 +29,13 @@ def build_entry():
 
 
 def main():
+    line = build_entry()
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
-        f.write(build_entry())
+        f.write(line)
+    # Guard: read the file back and prove the entry landed intact.
+    with open(OUTPUT_PATH, encoding="utf-8") as f:
+        assert f.read() == line, "entry.txt does not match the entry"
 
 
 if __name__ == "__main__":
